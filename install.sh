@@ -31,6 +31,7 @@ for file in \
     voltageshift \
     VoltageShift.kext/Contents/Info.plist \
     fix-no-battery-throttle.sh \
+    xcpm-control.c \
     com.local.no-battery-throttle.plist \
     smc-tool.c \
     temperature-fan-control.sh \
@@ -56,6 +57,8 @@ mkdir -p "$THROTTLE_DIR" "$FAN_DIR"
 ditto voltageshift "$THROTTLE_DIR/voltageshift"
 ditto VoltageShift.kext "$THROTTLE_DIR/VoltageShift.kext"
 ditto fix-no-battery-throttle.sh "$THROTTLE_DIR/fix-no-battery-throttle.sh"
+xcrun clang -O2 xcpm-control.c \
+    -o "$THROTTLE_DIR/xcpm-control"
 ditto temperature-fan-control.sh "$FAN_DIR/temperature-fan-control.sh"
 xcrun clang -O2 smc-tool.c \
     -framework IOKit \
@@ -65,6 +68,7 @@ xcrun clang -O2 smc-tool.c \
 chmod 755 \
     "$THROTTLE_DIR/voltageshift" \
     "$THROTTLE_DIR/fix-no-battery-throttle.sh" \
+    "$THROTTLE_DIR/xcpm-control" \
     "$FAN_DIR/smc-tool" \
     "$FAN_DIR/temperature-fan-control.sh"
 chown -R root:wheel "$THROTTLE_DIR" "$FAN_DIR"

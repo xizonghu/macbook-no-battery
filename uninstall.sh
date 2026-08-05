@@ -28,4 +28,4 @@ rm -rf "$FAN_DIR" "$THROTTLE_DIR"
 rm -f /var/log/no-battery-fan-control.log /var/log/no-battery-throttle.log
 
 echo "Uninstalled no-battery services and restored automatic fan control."
-echo "Reboot macOS to restore the CPU MSRs to firmware defaults."
+echo "Reboot macOS to restore the CPU MSRs and XCPM settings to firmware defaults."
