@@ -32,6 +32,7 @@ for file in \
     VoltageShift.kext/Contents/Info.plist \
     fix-no-battery-throttle.sh \
     xcpm-control.c \
+    intel-gpu-plimit.c \
     com.local.no-battery-throttle.plist \
     smc-tool.c \
     temperature-fan-control.sh \
@@ -59,6 +60,9 @@ ditto VoltageShift.kext "$THROTTLE_DIR/VoltageShift.kext"
 ditto fix-no-battery-throttle.sh "$THROTTLE_DIR/fix-no-battery-throttle.sh"
 xcrun clang -O2 xcpm-control.c \
     -o "$THROTTLE_DIR/xcpm-control"
+xcrun clang -O2 intel-gpu-plimit.c \
+    -framework IOKit \
+    -o "$THROTTLE_DIR/intel-gpu-plimit"
 ditto temperature-fan-control.sh "$FAN_DIR/temperature-fan-control.sh"
 xcrun clang -O2 smc-tool.c \
     -framework IOKit \
@@ -69,6 +73,7 @@ chmod 755 \
     "$THROTTLE_DIR/voltageshift" \
     "$THROTTLE_DIR/fix-no-battery-throttle.sh" \
     "$THROTTLE_DIR/xcpm-control" \
+    "$THROTTLE_DIR/intel-gpu-plimit" \
     "$FAN_DIR/smc-tool" \
     "$FAN_DIR/temperature-fan-control.sh"
 chown -R root:wheel "$THROTTLE_DIR" "$FAN_DIR"
@@ -85,4 +90,4 @@ launchctl enable "system/$FAN_LABEL"
 bootstrap_service "$LAUNCH_DAEMONS/com.local.no-battery-throttle.plist"
 bootstrap_service "$LAUNCH_DAEMONS/com.local.no-battery-fan-control.plist"
 
-echo "Installed and started no-battery throttle and fan control services."
+echo "Installed and started no-battery CPU, Intel GPU, and fan control services."
