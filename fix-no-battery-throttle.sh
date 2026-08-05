@@ -1,0 +1,16 @@
+#!/bin/bash
+set -e
+
+cd "$(dirname "$0")"
+
+if [ "$(id -u)" -ne 0 ]; then
+    exec sudo "$0" "$@"
+fi
+
+./voltageshift write 0x1fc 0x64005e
+./voltageshift write 0x774 0x80001a08
+
+echo "MSR 0x1FC:"
+./voltageshift read 0x1fc
+echo "MSR 0x774:"
+./voltageshift read 0x774

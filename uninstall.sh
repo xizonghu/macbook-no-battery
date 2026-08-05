@@ -1,0 +1,31 @@
+#!/bin/bash
+set -e
+
+if [ "$(id -u)" -ne 0 ]; then
+    exec sudo "$0" "$@"
+fi
+
+THROTTLE_LABEL="com.local.no-battery-throttle"
+FAN_LABEL="com.local.no-battery-fan-control"
+THROTTLE_DIR="/Library/Application Support/VoltageShift"
+FAN_DIR="/Library/Application Support/NoBatteryFanControl"
+THROTTLE_PLIST="/Library/LaunchDaemons/com.local.no-battery-throttle.plist"
+FAN_PLIST="/Library/LaunchDaemons/com.local.no-battery-fan-control.plist"
+
+if launchctl print "system/$FAN_LABEL" >/dev/null 2>&1; then
+    launchctl bootout "system/$FAN_LABEL"
+fi
+if [ -x "$FAN_DIR/smc-tool" ]; then
+    "$FAN_DIR/smc-tool" auto
+fi
+
+if launchctl print "system/$THROTTLE_LABEL" >/dev/null 2>&1; then
+    launchctl bootout "system/$THROTTLE_LABEL"
+fi
+
+rm -f "$FAN_PLIST" "$THROTTLE_PLIST"
+rm -rf "$FAN_DIR" "$THROTTLE_DIR"
+rm -f /var/log/no-battery-fan-control.log /var/log/no-battery-throttle.log
+
+echo "Uninstalled no-battery services and restored automatic fan control."
+echo "Reboot macOS to restore the CPU MSRs to firmware defaults."
