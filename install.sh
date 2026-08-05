@@ -33,6 +33,7 @@ for file in \
     fix-no-battery-throttle.sh \
     xcpm-control.c \
     intel-gpu-plimit.c \
+    amd-gpu-plimit.c \
     com.local.no-battery-throttle.plist \
     smc-tool.c \
     temperature-fan-control.sh \
@@ -63,6 +64,10 @@ xcrun clang -O2 xcpm-control.c \
 xcrun clang -O2 intel-gpu-plimit.c \
     -framework IOKit \
     -o "$THROTTLE_DIR/intel-gpu-plimit"
+xcrun clang -O2 amd-gpu-plimit.c \
+    -framework IOKit \
+    -framework CoreFoundation \
+    -o "$THROTTLE_DIR/amd-gpu-plimit"
 ditto temperature-fan-control.sh "$FAN_DIR/temperature-fan-control.sh"
 xcrun clang -O2 smc-tool.c \
     -framework IOKit \
@@ -74,6 +79,7 @@ chmod 755 \
     "$THROTTLE_DIR/fix-no-battery-throttle.sh" \
     "$THROTTLE_DIR/xcpm-control" \
     "$THROTTLE_DIR/intel-gpu-plimit" \
+    "$THROTTLE_DIR/amd-gpu-plimit" \
     "$FAN_DIR/smc-tool" \
     "$FAN_DIR/temperature-fan-control.sh"
 chown -R root:wheel "$THROTTLE_DIR" "$FAN_DIR"
@@ -85,9 +91,10 @@ install -o root -g wheel -m 644 \
     com.local.no-battery-fan-control.plist \
     "$LAUNCH_DAEMONS/com.local.no-battery-fan-control.plist"
 
+pmset -a gpuswitch 1
 launchctl enable "system/$THROTTLE_LABEL"
 launchctl enable "system/$FAN_LABEL"
 bootstrap_service "$LAUNCH_DAEMONS/com.local.no-battery-throttle.plist"
 bootstrap_service "$LAUNCH_DAEMONS/com.local.no-battery-fan-control.plist"
 
-echo "Installed and started no-battery CPU, Intel GPU, and fan control services."
+echo "Installed and started no-battery CPU, Intel GPU, AMD GPU, and fan control services."

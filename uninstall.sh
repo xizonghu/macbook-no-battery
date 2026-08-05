@@ -25,10 +25,14 @@ fi
 if [ -x "$THROTTLE_DIR/intel-gpu-plimit" ]; then
     "$THROTTLE_DIR/intel-gpu-plimit" 16
 fi
+if [ -x "$THROTTLE_DIR/amd-gpu-plimit" ]; then
+    "$THROTTLE_DIR/amd-gpu-plimit" 15
+fi
+pmset -a gpuswitch 2
 
 rm -f "$FAN_PLIST" "$THROTTLE_PLIST"
 rm -rf "$FAN_DIR" "$THROTTLE_DIR"
 rm -f /var/log/no-battery-fan-control.log /var/log/no-battery-throttle.log
 
-echo "Uninstalled no-battery services and restored automatic fan control and Intel GPU PLimit."
+echo "Uninstalled no-battery services and restored automatic fan control and GPU PLimits."
 echo "Reboot macOS to restore the CPU MSRs and XCPM settings to firmware defaults."

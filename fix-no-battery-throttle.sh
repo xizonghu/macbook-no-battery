@@ -8,6 +8,7 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 ./intel-gpu-plimit 0
+./amd-gpu-plimit 0
 if ioreg -r -c VoltageShiftAnVMSR -d 1 2>/dev/null | grep -q VoltageShiftAnVMSR; then
     ./voltageshift write 0x1fc 0x64005e
     ./voltageshift write 0x774 0x80001a08
@@ -24,3 +25,4 @@ fi
 echo "XCPM forced idle:"
 sysctl machdep.xcpm.forced_idle_ratio machdep.xcpm.forced_idle_period
 echo "Intel GPU PLimit: 0"
+echo "AMD GPU PLimit: 0"
